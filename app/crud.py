@@ -11,6 +11,6 @@ def create_usuario(db: Session, user):
     db.refresh(db_usuario)
     return db_usuario
 
-def get_users(db: Session):
+def get_usuario(db: Session):
     return db.query(models.Usuario).all()
 
