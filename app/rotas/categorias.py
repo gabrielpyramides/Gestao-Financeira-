@@ -12,7 +12,7 @@ router = APIRouter(
 
 @router.post("/")
 def create_category(
-    category: schemas.CategoryCreate,
+    category: schemas.CategoriaCreate,
     db: Session = Depends(get_db)
 ):
     return crud.create_category(

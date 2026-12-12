@@ -15,7 +15,7 @@ def get_usuario(db: Session):
     return db.query(models.Usuario).all()
 
 def create_categoria(db: Session, category):
-    db_categoria = models.Category(
+    db_categoria = models.Categoria(
         name=category.name
     )
 
@@ -27,7 +27,7 @@ def create_categoria(db: Session, category):
 
 
 def get_categories(db: Session):
-    return db.query(models.Category).all()
+    return db.query(models.Categoria).all()
 
 def create_transacao(db: Session, transacoes):
     db_transacao = models.Transacao(
