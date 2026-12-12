@@ -28,3 +28,36 @@ def create_categoria(db: Session, category):
 
 def get_categories(db: Session):
     return db.query(models.Category).all()
+
+def create_transacao(db: Session, transacoes):
+    db_transacao = models.Transacao(
+        description=transacoes.description,
+        amount=transacoes.amount,
+        type=transacoes.type,
+        category_id=transacoes.category_id
+    )
+
+    db.add(db_transacao)
+    db.commit()
+    db.refresh(db_transacao)
+
+    return db_transacao
+
+
+def get_transacao(db: Session):
+    return db.query(models.Transacao).all()
+
+
+def delete_transacao(db: Session, transaction_id: int):
+
+    transacao = (
+        db.query(models.Transacao)
+        .filter(models.Transacao.id == transaction_id)
+        .first()
+    )
+
+    if transacao:
+        db.delete(transacao)
+        db.commit()
+
+    return transacao
